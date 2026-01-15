@@ -323,4 +323,21 @@ describe('<sl-button>', () => {
       control.href = 'some-url';
     }
   });
+
+  describe('when focus is called before component initialization', () => {
+    it('should not throw when focus() is called immediately after creation', () => {
+      const el = document.createElement('sl-button');
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should not throw when blur() is called immediately after creation', () => {
+      const el = document.createElement('sl-button');
+      expect(() => el.blur()).to.not.throw();
+    });
+
+    it('should not throw when click() is called immediately after creation', () => {
+      const el = document.createElement('sl-button');
+      expect(() => el.click()).to.not.throw();
+    });
+  });
 });

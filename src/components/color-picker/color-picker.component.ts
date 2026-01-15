@@ -721,10 +721,16 @@ export default class SlColorPicker extends ShoelaceElement implements ShoelaceFo
 
   /** Sets focus on the color picker. */
   focus(options?: FocusOptions) {
-    if (this.inline) {
-      this.base.focus(options);
+    const elementToFocus = this.inline ? this.base : this.trigger;
+    
+    if (elementToFocus) {
+      elementToFocus.focus(options);
     } else {
-      this.trigger.focus(options);
+      this.updateComplete.then(() => {
+        // Re-determine which element based on the inline state at render time
+        const element = this.inline ? this.base : this.trigger;
+        element?.focus(options);
+      });
     }
   }
 
@@ -732,7 +738,7 @@ export default class SlColorPicker extends ShoelaceElement implements ShoelaceFo
   blur() {
     const elementToBlur = this.inline ? this.base : this.trigger;
 
-    if (this.hasFocus) {
+    if (this.hasFocus && elementToBlur) {
       // We don't know which element in the color picker has focus, so we'll move it to the trigger or base (inline) and
       // blur that instead. This results in document.activeElement becoming the <body>. This doesn't cause another focus
       // event because we're using focusin and something inside the color picker already has focus.

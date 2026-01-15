@@ -127,4 +127,16 @@ describe('<sl-rating>', () => {
       expect(el.shadowRoot!.activeElement).to.equal(null);
     });
   });
+
+  describe('when focus is called before component initialization', () => {
+    it('should not throw when focus() is called immediately after creation', () => {
+      const el = document.createElement('sl-rating');
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should not throw when blur() is called immediately after creation', () => {
+      const el = document.createElement('sl-rating');
+      expect(() => el.blur()).to.not.throw();
+    });
+  });
 });

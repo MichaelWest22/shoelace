@@ -149,17 +149,21 @@ export default class SlCheckbox extends ShoelaceElement implements ShoelaceFormC
 
   /** Simulates a click on the checkbox. */
   click() {
-    this.input.click();
+    this.input?.click();
   }
 
   /** Sets focus on the checkbox. */
   focus(options?: FocusOptions) {
-    this.input.focus(options);
+    if (this.input) {
+      this.input.focus(options);
+    } else {
+      this.updateComplete.then(() => this.input?.focus(options));
+    }
   }
 
   /** Removes focus from the checkbox. */
   blur() {
-    this.input.blur();
+    this.input?.blur();
   }
 
   /** Checks for validity but does not show a validation message. Returns `true` when valid and `false` when invalid. */

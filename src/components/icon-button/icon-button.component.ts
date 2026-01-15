@@ -78,17 +78,21 @@ export default class SlIconButton extends ShoelaceElement {
 
   /** Simulates a click on the icon button. */
   click() {
-    this.button.click();
+    this.button?.click();
   }
 
   /** Sets focus on the icon button. */
   focus(options?: FocusOptions) {
-    this.button.focus(options);
+    if (this.button) {
+      this.button.focus(options);
+    } else {
+      this.updateComplete.then(() => this.button?.focus(options));
+    }
   }
 
   /** Removes focus from the icon button. */
   blur() {
-    this.button.blur();
+    this.button?.blur();
   }
 
   render() {

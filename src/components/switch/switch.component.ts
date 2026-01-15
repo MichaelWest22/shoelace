@@ -153,17 +153,21 @@ export default class SlSwitch extends ShoelaceElement implements ShoelaceFormCon
 
   /** Simulates a click on the switch. */
   click() {
-    this.input.click();
+    this.input?.click();
   }
 
   /** Sets focus on the switch. */
   focus(options?: FocusOptions) {
-    this.input.focus(options);
+    if (this.input) {
+      this.input.focus(options);
+    } else {
+      this.updateComplete.then(() => this.input?.focus(options));
+    }
   }
 
   /** Removes focus from the switch. */
   blur() {
-    this.input.blur();
+    this.input?.blur();
   }
 
   /** Checks for validity but does not show a validation message. Returns `true` when valid and `false` when invalid. */

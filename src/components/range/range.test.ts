@@ -232,5 +232,17 @@ describe('<sl-range>', () => {
     });
   });
 
+  describe('when focus is called before component initialization', () => {
+    it('should not throw when focus() is called immediately after creation', () => {
+      const el = document.createElement('sl-range');
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should not throw when blur() is called immediately after creation', () => {
+      const el = document.createElement('sl-range');
+      expect(() => el.blur()).to.not.throw();
+    });
+  });
+
   runFormControlBaseTests('sl-range');
 });

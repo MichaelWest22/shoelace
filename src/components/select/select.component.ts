@@ -789,12 +789,16 @@ export default class SlSelect extends ShoelaceElement implements ShoelaceFormCon
 
   /** Sets focus on the control. */
   focus(options?: FocusOptions) {
-    this.displayInput.focus(options);
+    if (this.displayInput) {
+      this.displayInput.focus(options);
+    } else {
+      this.updateComplete.then(() => this.displayInput?.focus(options));
+    }
   }
 
   /** Removes focus from the control. */
   blur() {
-    this.displayInput.blur();
+    this.displayInput?.blur();
   }
 
   render() {

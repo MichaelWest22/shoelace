@@ -307,5 +307,45 @@ describe('<sl-textarea>', () => {
     });
   });
 
+  describe('when focus is called before component initialization', () => {
+    it('should not throw when focus() is called immediately after creation', () => {
+      const el = document.createElement('sl-textarea');
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should focus the textarea after initialization completes', async () => {
+      const el = document.createElement('sl-textarea');
+      document.body.appendChild(el);
+      el.focus();
+      await el.updateComplete;
+      
+      const textarea = el.shadowRoot!.querySelector<HTMLTextAreaElement>('textarea')!;
+      expect(document.activeElement).to.equal(el);
+      expect(el.shadowRoot!.activeElement).to.equal(textarea);
+      
+      el.remove();
+    });
+
+    it('should not throw when blur() is called immediately after creation', () => {
+      const el = document.createElement('sl-textarea');
+      expect(() => el.blur()).to.not.throw();
+    });
+
+    it('should not throw when select() is called immediately after creation', () => {
+      const el = document.createElement('sl-textarea');
+      expect(() => el.select()).to.not.throw();
+    });
+
+    it('should not throw when setSelectionRange() is called immediately after creation', () => {
+      const el = document.createElement('sl-textarea');
+      expect(() => el.setSelectionRange(0, 0)).to.not.throw();
+    });
+
+    it('should not throw when setRangeText() is called immediately after creation', () => {
+      const el = document.createElement('sl-textarea');
+      expect(() => el.setRangeText('test')).to.not.throw();
+    });
+  });
+
   runFormControlBaseTests('sl-textarea');
 });

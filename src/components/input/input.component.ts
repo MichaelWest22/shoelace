@@ -325,17 +325,25 @@ export default class SlInput extends ShoelaceElement implements ShoelaceFormCont
 
   /** Sets focus on the input. */
   focus(options?: FocusOptions) {
-    this.input.focus(options);
+    if (this.input) {
+      this.input.focus(options);
+    } else {
+      this.updateComplete.then(() => this.input?.focus(options));
+    }
   }
 
   /** Removes focus from the input. */
   blur() {
-    this.input.blur();
+    this.input?.blur();
   }
 
   /** Selects all the text in the input. */
   select() {
-    this.input.select();
+    if (this.input) {
+      this.input.select();
+    } else {
+      this.updateComplete.then(() => this.input?.select());
+    }
   }
 
   /** Sets the start and end positions of the text selection (0-based). */
@@ -344,7 +352,11 @@ export default class SlInput extends ShoelaceElement implements ShoelaceFormCont
     selectionEnd: number,
     selectionDirection: 'forward' | 'backward' | 'none' = 'none'
   ) {
-    this.input.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+    if (this.input) {
+      this.input.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+    } else {
+      this.updateComplete.then(() => this.input?.setSelectionRange(selectionStart, selectionEnd, selectionDirection));
+    }
   }
 
   /** Replaces a range of text with a new string. */
@@ -354,13 +366,17 @@ export default class SlInput extends ShoelaceElement implements ShoelaceFormCont
     end?: number,
     selectMode: 'select' | 'start' | 'end' | 'preserve' = 'preserve'
   ) {
-    const selectionStart = start ?? this.input.selectionStart!;
-    const selectionEnd = end ?? this.input.selectionEnd!;
+    if (this.input) {
+      const selectionStart = start ?? this.input.selectionStart!;
+      const selectionEnd = end ?? this.input.selectionEnd!;
 
-    this.input.setRangeText(replacement, selectionStart, selectionEnd, selectMode);
+      this.input.setRangeText(replacement, selectionStart, selectionEnd, selectMode);
 
-    if (this.value !== this.input.value) {
-      this.value = this.input.value;
+      if (this.value !== this.input.value) {
+        this.value = this.input.value;
+      }
+    } else {
+      this.updateComplete.then(() => this.setRangeText(replacement, start, end, selectMode));
     }
   }
 

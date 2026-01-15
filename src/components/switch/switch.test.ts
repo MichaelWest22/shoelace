@@ -324,5 +324,22 @@ describe('<sl-switch>', () => {
     expect(window.scrollY).to.equal(0);
   });
 
+  describe('when focus is called before component initialization', () => {
+    it('should not throw when focus() is called immediately after creation', () => {
+      const el = document.createElement('sl-switch');
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should not throw when blur() is called immediately after creation', () => {
+      const el = document.createElement('sl-switch');
+      expect(() => el.blur()).to.not.throw();
+    });
+
+    it('should not throw when click() is called immediately after creation', () => {
+      const el = document.createElement('sl-switch');
+      expect(() => el.click()).to.not.throw();
+    });
+  });
+
   runFormControlBaseTests('sl-switch');
 });

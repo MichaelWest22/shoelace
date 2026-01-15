@@ -92,12 +92,16 @@ export default class SlRadioButton extends ShoelaceElement {
 
   /** Sets focus on the radio button. */
   focus(options?: FocusOptions) {
-    this.input.focus(options);
+    if (this.input) {
+      this.input.focus(options);
+    } else {
+      this.updateComplete.then(() => this.input?.focus(options));
+    }
   }
 
   /** Removes focus from the radio button. */
   blur() {
-    this.input.blur();
+    this.input?.blur();
   }
 
   render() {

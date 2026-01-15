@@ -586,5 +586,29 @@ describe('<sl-color-picker>', () => {
     });
   });
 
+  describe('when focus is called before component initialization', () => {
+    it('should not throw when focus() is called immediately after creation', () => {
+      const el = document.createElement('sl-color-picker');
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should not throw when blur() is called immediately after creation', () => {
+      const el = document.createElement('sl-color-picker');
+      expect(() => el.blur()).to.not.throw();
+    });
+
+    it('should not throw when focus() is called on inline color picker immediately after creation', () => {
+      const el = document.createElement('sl-color-picker');
+      el.inline = true;
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should not throw when blur() is called on inline color picker immediately after creation', () => {
+      const el = document.createElement('sl-color-picker');
+      el.inline = true;
+      expect(() => el.blur()).to.not.throw();
+    });
+  });
+
   runFormControlBaseTests('sl-color-picker');
 });

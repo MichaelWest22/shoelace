@@ -42,4 +42,16 @@ describe('<sl-radio-button>', () => {
     expect(radio3).to.have.attribute('data-sl-button-group__button');
     expect(radio3).to.have.attribute('data-sl-button-group__button--last');
   });
+
+  describe('when focus is called before component initialization', () => {
+    it('should not throw when focus() is called immediately after creation', () => {
+      const el = document.createElement('sl-radio-button');
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should not throw when blur() is called immediately after creation', () => {
+      const el = document.createElement('sl-radio-button');
+      expect(() => el.blur()).to.not.throw();
+    });
+  });
 });

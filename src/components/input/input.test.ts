@@ -557,5 +557,35 @@ describe('<sl-input>', () => {
     });
   });
 
+  describe('when focus is called before component initialization', () => {
+    it('should not throw when focus() is called immediately after creation', () => {
+      const el = document.createElement('sl-input');
+      expect(() => el.focus()).to.not.throw();
+    });
+
+    it('should focus the input after initialization completes', async () => {
+      const el = document.createElement('sl-input');
+      document.body.appendChild(el);
+      el.focus();
+      await el.updateComplete;
+      
+      const input = el.shadowRoot!.querySelector<HTMLInputElement>('input')!;
+      expect(document.activeElement).to.equal(el);
+      expect(el.shadowRoot!.activeElement).to.equal(input);
+      
+      el.remove();
+    });
+
+    it('should not throw when blur() is called immediately after creation', () => {
+      const el = document.createElement('sl-input');
+      expect(() => el.blur()).to.not.throw();
+    });
+
+    it('should not throw when select() is called immediately after creation', () => {
+      const el = document.createElement('sl-input');
+      expect(() => el.select()).to.not.throw();
+    });
+  });
+
   runFormControlBaseTests('sl-input');
 });

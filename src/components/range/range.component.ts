@@ -228,12 +228,16 @@ export default class SlRange extends ShoelaceElement implements ShoelaceFormCont
 
   /** Sets focus on the range. */
   focus(options?: FocusOptions) {
-    this.input.focus(options);
+    if (this.input) {
+      this.input.focus(options);
+    } else {
+      this.updateComplete.then(() => this.input?.focus(options));
+    }
   }
 
   /** Removes focus from the range. */
   blur() {
-    this.input.blur();
+    this.input?.blur();
   }
 
   /** Increments the value of the range by the value of the step attribute. */

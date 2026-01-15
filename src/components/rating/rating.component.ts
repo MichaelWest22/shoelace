@@ -205,12 +205,16 @@ export default class SlRating extends ShoelaceElement {
 
   /** Sets focus on the rating. */
   focus(options?: FocusOptions) {
-    this.rating.focus(options);
+    if (this.rating) {
+      this.rating.focus(options);
+    } else {
+      this.updateComplete.then(() => this.rating?.focus(options));
+    }
   }
 
   /** Removes focus from the rating. */
   blur() {
-    this.rating.blur();
+    this.rating?.blur();
   }
 
   render() {

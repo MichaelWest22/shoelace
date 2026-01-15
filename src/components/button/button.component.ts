@@ -210,17 +210,21 @@ export default class SlButton extends ShoelaceElement implements ShoelaceFormCon
 
   /** Simulates a click on the button. */
   click() {
-    this.button.click();
+    this.button?.click();
   }
 
   /** Sets focus on the button. */
   focus(options?: FocusOptions) {
-    this.button.focus(options);
+    if (this.button) {
+      this.button.focus(options);
+    } else {
+      this.updateComplete.then(() => this.button?.focus(options));
+    }
   }
 
   /** Removes focus from the button. */
   blur() {
-    this.button.blur();
+    this.button?.blur();
   }
 
   /** Checks for validity but does not show a validation message. Returns `true` when valid and `false` when invalid. */
