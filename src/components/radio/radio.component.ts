@@ -91,6 +91,23 @@ export default class SlRadio extends ShoelaceElement {
     this.setAttribute('aria-disabled', this.disabled ? 'true' : 'false');
   }
 
+  /** Sets focus on the radio. */
+  focus(options?: FocusOptions) {
+    // The radio host element itself is focusable (it has tabindex and role="radio")
+    // Check if we've completed at least one update cycle (hasUpdated is set after first update)
+    if (this.hasUpdated) {
+      super.focus(options);
+    } else {
+      // If not rendered yet, wait for the component to be ready
+      this.updateComplete.then(() => super.focus(options));
+    }
+  }
+
+  /** Removes focus from the radio. */
+  blur() {
+    super.blur();
+  }
+
   render() {
     return html`
       <span

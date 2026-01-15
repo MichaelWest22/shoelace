@@ -510,5 +510,57 @@ describe('when the value changes', () => {
     // expect(radioGroup.querySelector("sl-radio")?.getAttribute("aria-checked")).to.equal("true")
   });
 
+  it('should handle focus when radios are created dynamically', async () => {
+    // Create a radio group container
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+
+    try {
+      // Dynamically create radio group with radios
+      container.innerHTML = `
+        <sl-radio-group id="dynamic-group">
+          <sl-radio id="dynamic-radio-1" value="1">Option 1</sl-radio>
+          <sl-radio id="dynamic-radio-2" value="2">Option 2</sl-radio>
+        </sl-radio-group>
+      `;
+
+      const radioGroup = container.querySelector<SlRadioGroup>('#dynamic-group')!;
+
+      // Immediately try to focus (before radios are fully initialized)
+      // This simulates what might happen with htmx or other dynamic content loaders
+      radioGroup.focus();
+
+      // Wait for everything to settle
+      await radioGroup.updateComplete;
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Verify that one of the radios got focused
+      const focusedRadio = Array.from(radioGroup.querySelectorAll<SlRadio>('sl-radio')).find(
+        radio => document.activeElement === radio
+      );
+
+      // Should have focused the first enabled radio
+      expect(focusedRadio).to.exist;
+      expect(focusedRadio?.id).to.equal('dynamic-radio-1');
+    } finally {
+      document.body.removeChild(container);
+    }
+  });
+
+  it('should handle focus when calling focus() on a dynamically created radio directly', () => {
+    const radio = document.createElement('sl-radio');
+    radio.value = 'test';
+
+    // Call focus before appending to DOM (simulates htmx behavior)
+    // This should not throw an error
+    radio.focus();
+
+    // Add to DOM
+    document.body.appendChild(radio);
+
+    // Clean up
+    document.body.removeChild(radio);
+  });
+
   runFormControlBaseTests('sl-radio-group');
 });
